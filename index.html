@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10283f">
+  <meta name="description" content="CONSTRUCIONE - Gestão Operacional">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>CONSTRUCIONE | Gestão Operacional</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#10283f;font-family:Arial,sans-serif}
+    #app{position:fixed;inset:0;background:#edf2f6}
+    iframe{display:block;border:0;width:100%;height:100%;background:#edf2f6}
+    #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:white;background:#10283f;z-index:2;text-align:center;padding:24px}
+    #loading .mark{width:68px;height:68px;border-radius:18px;background:#f4f5f6;color:#9d4ab4;display:grid;place-items:center;font-size:34px;font-weight:900;margin:0 auto 18px}
+    #loading p{font-size:14px;line-height:1.5;color:#d7e1ea}
+  </style>
+</head>
+<body>
+  <main id="app">
+    <div id="loading"><div><div class="mark">C</div><strong>CONSTRUCIONE</strong><p>Carregando Gestão Operacional...</p></div></div>
+    <iframe id="sistema" title="CONSTRUCIONE Gestão Operacional" src="https://script.google.com/macros/s/AKfycbwtwgPSQPbenUCDI1mZNsiIZ9hVg9T9S3w4BV8BEHoK8CNE0w8e1Ihv1RTLDt3HrgCQ/exec" allow="camera; microphone; geolocation; clipboard-read; clipboard-write"></iframe>
+  </main>
+  <script>
+    const frame=document.getElementById('sistema');
+    frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none';});
+    if('serviceWorker' in navigator) {
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
